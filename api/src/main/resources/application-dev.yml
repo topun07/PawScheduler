@@ -1,0 +1,39 @@
+spring:
+  datasource:                             # used by JPA/Hibernate
+    url: jdbc:postgresql://localhost:5432/paws
+    username: postgres
+    password: pgadmin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate                  # Flyway owns schema in dev
+  spring:
+    flyway:
+      enabled: true
+      locations: classpath:db/migration
+    sql:
+      init:
+        mode: never                       # don't run data.sql/data-dev.sql
+grooming:
+  availability:
+    zone: America/Chicago
+    dayStart: "09:00"
+    dayEnd: "17:00"
+    cleanupFullGroomMinutes: 10
+    earliestStart: "00:00"          # optional; omit to disable
+    blackoutTimes:                  # optional windows (per day)
+      - { start: "12:00", end: "13:00" }
+    blackoutDates: []               # whole-day blocks (YYYY-MM-DD)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+app:
+  cors:
+    allowed-origins:
+      - "http://localhost:5173"   # Vite/Vue dev
+      - "http://localhost:8081"   # if you run UI somewhere else

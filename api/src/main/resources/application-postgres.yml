@@ -1,0 +1,23 @@
+# application-postgres.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/paws
+    username: paws_user
+    password: paws_password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      data-source-properties:
+        applicationName: PawsApp    # 👈 add this
+
+  jpa:
+    hibernate:
+      ddl-auto: none                    # 👈 let Flyway run first
+
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  sql:
+    init:
+      mode: never
